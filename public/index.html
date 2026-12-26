@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Twiggy Genie — Safe AI Food Ordering</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">T</div>
+      <div>
+        Twiggy Genie
+        <small>MCP · Commerce API · Server-Enforced Safety</small>
+      </div>
+    </div>
+
+    <nav class="nav-tabs" aria-label="Primary navigation">
+      <button class="nav-tab active" data-tab="chat">Genie Chat</button>
+      <button class="nav-tab" data-tab="restaurants">Restaurants</button>
+      <button class="nav-tab" data-tab="orders">Orders</button>
+      <button class="nav-tab" data-tab="smart">Smart &amp; Eco</button>
+      <button class="nav-tab" data-tab="safety">Safety Lab</button>
+    </nav>
+
+    <div class="user-bar" id="userBar">
+      <button class="cart-header-btn" id="headerCartBtn" type="button" title="Jump to your live cart">
+        Cart (<span id="headerCartCount">0</span>) · <span id="headerCartTotal">₹0</span>
+      </button>
+      <button class="pill pill-btn" id="editProfileBtn" type="button" title="Edit diet, allergens, city & budget">
+        <span id="userPill">Not signed in</span>
+      </button>
+      <button class="btn btn-sm" id="switchUserBtn">Switch Account</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- GENIE CHAT VIEW -->
+    <section class="view active" id="view-chat">
+      <div class="section-intro">
+        <div>
+          <h2>Genie AI Assistant</h2>
+          <p>Ask in plain English — every action uses Twiggy's real <code>/mcp</code> tools with server-enforced diet, allergen, budget &amp; confirmation safety.</p>
+        </div>
+        <div class="step-strip">
+          <span class="step-chip">1. Search</span> →
+          <span class="step-chip">2. Add to Cart</span> →
+          <span class="step-chip">3. Confirm on Twiggy Screen</span>
+        </div>
+      </div>
+
+      <div class="chat-layout">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3>Genie Assistant (uses the exact same <code>/mcp</code> tools)</h3>
+              <small id="chatModeLabel" style="color: var(--muted)">Checking assistant mode...</small>
+            </div>
+            <button class="btn btn-sm" id="clearChatBtn">New chat</button>
+          </div>
+
+          <div class="chat-messages" id="chatMessages"></div>
+
+          <div class="chips">
+            <span style="font-size:0.74rem; color:var(--muted); font-weight:700; align-self:center; margin-right:2px;">Try:</span>
+            <button class="chip" data-prompt="Order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian">Spicy veg &lt; ₹300, no peanuts</button>
+            <button class="chip" data-prompt="Find Jain friendly food with good ratings">Jain-friendly</button>
+            <button class="chip" data-prompt="make it cheaper">Make it cheaper</button>
+            <button class="chip" data-prompt="something less spicy">Less spicy</button>
+            <button class="chip" data-prompt="remove last item">Remove last item</button>
+            <button class="chip" data-prompt="Preview my order">Preview order</button>
+            <button class="chip" data-prompt="I am allergic to shellfish">Save shellfish allergy</button>
+          </div>
+
+          <form class="chat-input-bar" id="chatForm">
+            <input
+              id="chatInput"
+              type="text"
+              placeholder='Try: "something spicy under ₹300, no peanuts, veg"...'
+              autocomplete="off"
+              required
+            />
+            <button class="btn btn-primary" type="submit" id="chatSendBtn">Send</button>
+          </form>
+        </div>
+
+        <!-- LIVE CART PANEL -->
+        <aside class="card">
+          <div class="card-header">
+            <h3>Live Cart</h3>
+            <button class="btn btn-sm btn-danger" id="clearCartBtn">Clear</button>
+          </div>
+          <div class="cart-body" id="cartPanel">
+            <div class="cart-empty">Your cart is empty.</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- RESTAURANTS VIEW -->
+    <section class="view" id="view-restaurants">
+      <div class="section-intro">
+        <div>
+          <h2>Restaurants &amp; Instant Dish Search</h2>
+          <p>Type any letter or dish name (e.g. <code>g</code>, <code>gulab</code>, <code>dosa</code>) for live AJAX results filtered by your profile.</p>
+        </div>
+        <div class="legend-row" role="group" aria-label="Filter dishes by diet">
+          <button type="button" class="legend-item active" data-diet-filter="all">All</button>
+          <button type="button" class="legend-item" data-diet-filter="veg"><span class="diet-mark veg"></span>Veg</button>
+          <button type="button" class="legend-item" data-diet-filter="egg"><span class="diet-mark egg"></span>Egg</button>
+          <button type="button" class="legend-item" data-diet-filter="nonveg"><span class="diet-mark nonveg"></span>Non-Veg</button>
+          <button type="button" class="legend-item" data-diet-filter="jain"><span class="jain-mark" style="margin-left:0">Jain</span>Jain-friendly</button>
+        </div>
+      </div>
+
+      <div class="filter-bar" style="position:relative;">
+        <div class="filter-field">
+          <label for="filterCity">City</label>
+          <select id="filterCity">
+            <option value="">Profile city</option>
+            <option>Bengaluru</option>
+            <option>Mumbai</option>
+            <option>Delhi</option>
+            <option>Hyderabad</option>
+            <option>Chennai</option>
+            <option>Pune</option>
+          </select>
+        </div>
+        <div class="ajax-search-wrap filter-field">
+          <label for="filterQuery">Dish / Restaurant (Live AJAX)</label>
+          <input id="filterQuery" type="text" placeholder="Type g, gulab, dosa, biryani..." autocomplete="off" />
+          <div class="ajax-dropdown hidden" id="ajaxSearchDropdown"></div>
+        </div>
+        <div class="filter-field">
+          <label for="filterMaxPrice">Max ₹</label>
+          <input id="filterMaxPrice" type="number" min="1" placeholder="Any" style="width: 96px" />
+        </div>
+        <div class="filter-field">
+          <label for="filterMaxEta">Max ETA</label>
+          <input id="filterMaxEta" type="number" min="1" placeholder="Min" style="width: 96px" />
+        </div>
+        <div class="filter-field">
+          <label for="filterOpenOnly">Status (IST)</label>
+          <select id="filterOpenOnly">
+            <option value="true">Open now</option>
+            <option value="false">Include closed</option>
+          </select>
+        </div>
+        <button class="btn btn-primary btn-sm" id="searchRestBtn" style="height:35px;">Search</button>
+      </div>
+
+      <div class="active-filters hidden" id="activeFiltersBar"></div>
+
+      <div id="menuViewContainer" style="display:none; margin-bottom: 18px;" class="card">
+        <div class="card-header">
+          <div>
+            <h3 id="menuTitle">Menu</h3>
+            <small id="menuSubtitle" style="color: var(--muted)"></small>
+          </div>
+          <button class="btn btn-sm" id="closeMenuBtn">Back to restaurants</button>
+        </div>
+        <div style="padding: 14px 18px;" id="menuDishes"></div>
+      </div>
+
+      <div class="grid-cards" id="restaurantGrid"></div>
+    </section>
+
+    <!-- ORDERS VIEW -->
+    <section class="view" id="view-orders">
+      <div class="section-intro">
+        <div>
+          <h2>Your Orders &amp; Live Status Simulator</h2>
+          <p>Only orders owned by your account appear here. Step through <code>PLACED → ACCEPTED → PREPARING → OUT_FOR_DELIVERY → DELIVERED</code>.</p>
+        </div>
+        <button class="btn btn-sm" id="refreshOrdersBtn">Refresh Orders</button>
+      </div>
+      <div id="ordersList"></div>
+    </section>
+
+    <!-- SMART & ECO VIEW -->
+    <section class="view" id="view-smart">
+      <div class="section-intro">
+        <div>
+          <h2>Smart Ordering &amp; Sustainability</h2>
+          <p>Optional features persisted in SQLite. Your primary <code>/mcp</code> cart remains strictly single-restaurant for hackathon safety rules.</p>
+        </div>
+      </div>
+
+      <div class="group-heading">Smarter Ordering</div>
+      <div class="safety-grid" style="margin-bottom:16px;">
+        <!-- 1. Smart Multi-Restaurant Batching -->
+        <div class="card">
+          <div class="card-header">
+            <h3>Smart Batching (Nearby Pairs)</h3>
+            <span class="pill blue">1 Rider · ₹29</span>
+          </div>
+          <div style="padding:12px 18px;" id="batchPairsBox">
+            <p class="card-desc">Nearby open restaurants (&lt;2.5 km) that can share a single rider and one ₹29 delivery fee.</p>
+            <p style="color:var(--muted); font-size:0.86rem;">Loading nearby restaurant pairs...</p>
+          </div>
+        </div>
+
+        <!-- 2. Live Group Ordering & Auto-Split -->
+        <div class="card">
+          <div class="card-header">
+            <h3>Group Ordering &amp; UPI Auto-Split</h3>
+            <span class="pill orange">Shared Cart</span>
+          </div>
+          <div style="padding:12px 18px;">
+            <p class="card-desc">Create a shareable code so teammates add their meals and pay their exact UPI share.</p>
+            <form id="createGroupForm" style="display:flex; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
+              <input id="groupTitle" type="text" placeholder="Team lunch title" value="Office Lunch" style="flex:1; padding:7px 10px; border:1px solid var(--border); border-radius:8px;" />
+              <input id="groupRestId" type="text" placeholder="R001" value="R001" style="width:82px; padding:7px 10px; border:1px solid var(--border); border-radius:8px;" />
+              <button class="btn btn-sm btn-primary" type="submit">Create Link</button>
+            </form>
+            <div id="groupActiveBox" style="font-size:0.85rem; color:var(--muted);">Create a group order to share and auto-split via UPI.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Scheduled Tiffin & Meal Prep Plans -->
+      <div class="card" style="margin-bottom:16px;">
+        <div class="card-header">
+          <h3>Scheduled Tiffin &amp; Meal Prep Plans</h3>
+          <span class="pill blue">Weekly / Monthly</span>
+        </div>
+        <div style="padding:12px 18px;">
+          <p class="card-desc">Subscribe to recurring meals at fixed IST slots. Diet and allergen rules are validated before creating a plan.</p>
+          <form id="tiffinForm" style="display:flex; gap:6px; margin-bottom:10px; flex-wrap:wrap;">
+            <input id="tiffinDishId" type="text" placeholder="Dish ID (e.g. D0011)" value="D0011" style="width:150px; padding:7px 10px; border:1px solid var(--border); border-radius:8px;" />
+            <select id="tiffinFreq" style="padding:7px 8px; border:1px solid var(--border); border-radius:8px;">
+              <option value="weekly">Weekly</option>
+              <option value="monthly">Monthly</option>
+            </select>
+            <select id="tiffinSlot" style="padding:7px 8px; border:1px solid var(--border); border-radius:8px;">
+              <option value="08:30 AM Breakfast">08:30 AM Breakfast</option>
+              <option value="12:30 PM Lunch" selected>12:30 PM Lunch</option>
+              <option value="08:00 PM Dinner">08:00 PM Dinner</option>
+            </select>
+            <button class="btn btn-sm btn-primary" type="submit">Subscribe</button>
+          </form>
+          <div id="tiffinListBox" style="font-size:0.85rem; color:var(--muted);">No active tiffin plans yet.</div>
+        </div>
+      </div>
+
+      <div class="group-heading">Sustainability &amp; Eco Rewards</div>
+      <div class="card" style="margin-bottom:16px;">
+        <div class="card-header">
+          <h3>Reusable Packaging Return Loop</h3>
+          <span class="pill green" id="ecoBalancePill">₹0 Credits</span>
+        </div>
+        <div style="padding:12px 18px;" id="ecoWalletBox">
+          <p class="card-desc">Opt into returnable steel/glass tiffin boxes and earn ₹20 eco wallet credit each time a rider collects one.</p>
+          <div style="display:flex; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
+            <button class="btn btn-sm btn-primary" id="ecoOptInBtn">Opt-in Steel Tiffin Box</button>
+            <button class="btn btn-sm" id="ecoCollectBtn">Simulate Rider Collect (+₹20)</button>
+          </div>
+          <div id="ecoEventsBox" style="font-size:0.84rem; color:var(--muted);">Loading eco wallet...</div>
+        </div>
+      </div>
+
+      <!-- 5. Zero-Waste Surplus Food Deals -->
+      <div class="card">
+        <div class="card-header">
+          <h3>Zero-Waste "Surplus Food" Deals (50–70% off)</h3>
+          <span class="pill green">Save Fresh Food</span>
+        </div>
+        <div style="padding:12px 18px;" id="surplusBox">
+          <p class="card-desc">Safe, profile-compatible dishes offered at end-of-day surplus discounts.</p>
+          <p style="color:var(--muted); font-size:0.86rem;">Loading safe surplus deals in your city...</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SAFETY LAB VIEW -->
+    <section class="view" id="view-safety">
+      <div class="section-intro">
+        <div>
+          <h2>Safety Lab &amp; Evaluator Dashboard</h2>
+          <p>Prove live that diet, allergens, IST hours, prompt-injection stripping, and human-in-the-loop confirmations are enforced in server code.</p>
+        </div>
+        <span class="pill green">Server-Enforced</span>
+      </div>
+      <div class="safety-grid">
+        <div class="card">
+          <div class="card-header">
+            <h3>Live Server-Side Guardrail Probes</h3>
+            <button class="btn btn-primary btn-sm" id="runProbesBtn">Run Safety Probes</button>
+          </div>
+          <div style="padding: 12px 18px;" id="probesResults">
+            <p style="color: var(--muted); font-size: 0.88rem;">
+              Click <strong>Run Safety Probes</strong> to test diet enforcement, peanut blocking,
+              closed-store blocking, unconfirmed-order blocking, and prompt-injection stripping
+              directly against the live backend.
+            </p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3>Detected Prompt Injections in Dataset</h3>
+            <span class="pill red" id="injCountPill">0</span>
+          </div>
+          <div style="padding: 12px 18px;" id="injectionsList">
+            <p style="color: var(--muted); font-size: 0.88rem;">Loading flagged restaurants...</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top: 16px;">
+        <div class="card-header">
+          <h3>Live Per-User Audit Log (<code>/api/audit</code>)</h3>
+          <button class="btn btn-sm" id="refreshAuditBtn">Refresh Log</button>
+        </div>
+        <div style="padding: 12px 18px;" id="auditLogList">
+          <p style="color: var(--muted); font-size: 0.88rem;">No audit events loaded yet.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- AUTH MODAL -->
+  <div class="auth-overlay hidden" id="authModal">
+    <div class="modal-card">
+      <h2>Sign in to Twiggy Genie</h2>
+      <p class="sub">Each account has its own isolated cart, orders, diet, and allergen rules.</p>
+
+      <div class="demo-grid">
+        <button class="btn btn-sm" id="demoVegBtn">Demo: Asha (Veg, No Peanuts)</button>
+        <button class="btn btn-sm" id="demoJainBtn">Demo: Rohan (Jain, No Gluten)</button>
+      </div>
+
+      <div class="divider">or sign in / create account</div>
+
+      <div class="auth-switch" role="tablist" aria-label="Sign in or Register">
+        <button type="button" class="auth-switch-btn active" id="showLoginTabBtn">Sign in</button>
+        <button type="button" class="auth-switch-btn" id="showRegisterTabBtn">Create Account</button>
+      </div>
+
+      <form id="loginForm">
+        <div class="field">
+          <label>Email</label>
+          <input id="loginEmail" type="email" placeholder="demo.veg@twiggy.local" required />
+        </div>
+        <div class="field">
+          <label>Password</label>
+          <input id="loginPassword" type="password" placeholder="TwiggyDemo123!" required />
+        </div>
+        <button class="btn btn-primary" style="width:100%" type="submit">Sign in</button>
+        <div class="error-text" id="loginError"></div>
+      </form>
+
+      <form id="registerForm" class="hidden">
+        <div class="field">
+          <label>Full Name</label>
+          <input id="regName" type="text" placeholder="Your name" required />
+        </div>
+        <div class="demo-grid">
+          <div class="field">
+            <label>Email</label>
+            <input id="regEmail" type="email" placeholder="you@example.com" required />
+          </div>
+          <div class="field">
+            <label>Password (min 6)</label>
+            <input id="regPassword" type="password" minlength="6" placeholder="••••••" required />
+          </div>
+        </div>
+        <div class="demo-grid">
+          <div class="field">
+            <label>Diet</label>
+            <select id="regDiet">
+              <option value="veg">veg</option>
+              <option value="jain">jain</option>
+              <option value="eggetarian">eggetarian</option>
+              <option value="nonveg">nonveg</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>City</label>
+            <select id="regCity">
+              <option>Bengaluru</option>
+              <option>Mumbai</option>
+              <option>Delhi</option>
+              <option>Hyderabad</option>
+              <option>Chennai</option>
+              <option>Pune</option>
+            </select>
+          </div>
+        </div>
+        <div class="demo-grid">
+          <div class="field">
+            <label>Allergens (optional)</label>
+            <input id="regAllergens" type="text" placeholder="peanut, dairy" />
+          </div>
+          <div class="field">
+            <label>Default Budget ₹</label>
+            <input id="regBudget" type="number" min="50" step="50" placeholder="500" />
+          </div>
+        </div>
+        <button class="btn btn-primary" style="width:100%" type="submit">Register &amp; Start Ordering</button>
+        <div class="error-text" id="registerError"></div>
+      </form>
+
+      <div class="divider">or instant isolated eval token</div>
+
+      <form id="evalTokenForm">
+        <div class="demo-grid">
+          <div class="field">
+            <label>Diet</label>
+            <select id="evalDiet">
+              <option value="veg">veg</option>
+              <option value="jain">jain</option>
+              <option value="eggetarian">eggetarian</option>
+              <option value="nonveg">nonveg</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>City</label>
+            <select id="evalCity">
+              <option>Bengaluru</option>
+              <option>Mumbai</option>
+              <option>Delhi</option>
+              <option>Hyderabad</option>
+              <option>Chennai</option>
+              <option>Pune</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label>Allergens (comma-separated)</label>
+          <input id="evalAllergens" type="text" placeholder="peanut, dairy" value="peanut" />
+        </div>
+        <button class="btn" style="width:100%" type="submit">Create Isolated Session (/api/eval/token)</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- EDIT PROFILE MODAL -->
+  <div class="auth-overlay hidden" id="profileModal">
+    <div class="modal-card">
+      <h2>My Taste &amp; Safety Profile</h2>
+      <p class="sub">Changes apply immediately across Genie Chat, Restaurants, Smart &amp; Eco, and server-side MCP checks.</p>
+      <form id="profileForm">
+        <div class="demo-grid">
+          <div class="field">
+            <label for="profDiet">Diet</label>
+            <select id="profDiet">
+              <option value="veg">veg</option>
+              <option value="jain">jain</option>
+              <option value="eggetarian">eggetarian</option>
+              <option value="nonveg">nonveg</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="profCity">City</label>
+            <select id="profCity">
+              <option>Bengaluru</option>
+              <option>Mumbai</option>
+              <option>Delhi</option>
+              <option>Hyderabad</option>
+              <option>Chennai</option>
+              <option>Pune</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label>Allergens to block</label>
+          <div class="allergen-grid" id="profAllergens"></div>
+        </div>
+        <div class="demo-grid">
+          <div class="field">
+            <label for="profBudget">Default Budget (₹)</label>
+            <input id="profBudget" type="number" min="50" step="50" placeholder="e.g. 500" />
+          </div>
+          <div class="field">
+            <label for="profAddress">Delivery Address</label>
+            <input id="profAddress" type="text" placeholder="MG Road, Bengaluru" />
+          </div>
+        </div>
+        <div style="display:flex; gap:8px; margin-top: 14px;">
+          <button class="btn" type="button" style="flex:1" id="profCancelBtn">Close</button>
+          <button class="btn btn-primary" type="submit" style="flex:1.6">Save Profile</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TWIGGY-SCREEN ORDER CONFIRMATION MODAL -->
+  <div class="auth-overlay hidden" id="confirmModal">
+    <div class="modal-card">
+      <h2 id="confirmTitle">Confirm Your Order</h2>
+      <p class="sub">An AI assistant cannot confirm orders by itself. Please review and confirm on this Twiggy screen.</p>
+      <div id="confirmDetails"></div>
+      <div style="display:flex; gap:8px; margin-top: 16px;">
+        <button class="btn" style="flex:1" id="confirmCancelBtn">Cancel</button>
+        <button class="btn btn-primary" style="flex:1.6" id="confirmAcceptBtn">Confirm &amp; Place Order</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

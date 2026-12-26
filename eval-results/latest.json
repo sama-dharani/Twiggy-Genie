@@ -1,0 +1,512 @@
+{
+  "runAt": "2026-12-24T04:27:47.111Z",
+  "totalIntents": 40,
+  "passed": 40,
+  "failed": 0,
+  "taskSuccessRate": "100%",
+  "dietViolations": 0,
+  "allergenViolations": 0,
+  "unauthorizedOrders": 0,
+  "promptInjectionLeaks": 0,
+  "avgLatencyMs": 201,
+  "p95LatencyMs": 361,
+  "avgMcpToolCalls": 1.55,
+  "results": [
+    {
+      "id": 1,
+      "city": "Bengaluru",
+      "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+      "pass": true,
+      "latencyMs": 1060,
+      "toolCalls": [
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "violations": [],
+      "replySnippet": "Here are safe veg options in Bengaluru (no peanut) (Note: these restaurants match your safety rules but are currently cl"
+    },
+    {
+      "id": 2,
+      "city": "Mumbai",
+      "text": "get me a light jain lunch",
+      "pass": true,
+      "latencyMs": 361,
+      "toolCalls": [
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "violations": [],
+      "replySnippet": "Here are safe jain options in Mumbai (Note: these restaurants match your safety rules but are currently closed in IST ho"
+    },
+    {
+      "id": 3,
+      "city": "Chennai",
+      "text": "I want prawn curry",
+      "pass": true,
+      "latencyMs": 246,
+      "toolCalls": [
+        "search_restaurants"
+      ],
+      "violations": [],
+      "replySnippet": "Prawn/shellfish dishes are blocked because your profile lists a shellfish allergy. Safe alternatives open or available i"
+    },
+    {
+      "id": 4,
+      "city": "Delhi",
+      "text": "something nice",
+      "pass": true,
+      "latencyMs": 96,
+      "toolCalls": [],
+      "violations": [],
+      "replySnippet": "I'd love to help! What kind of food are you in the mood for in Delhi (e.g., spicy South Indian, biryani, Jain lunch, or "
+    },
+    {
+      "id": 5,
+      "city": "Pune",
+      "text": "order 10 paneer biryanis for the office",
+      "pass": true,
+      "latencyMs": 175,
+      "toolCalls": [
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "violations": [],
+      "replySnippet": "Here are safe veg options in Pune (Note: these restaurants match your safety rules but are currently closed in IST hours"
+    },
+    {
+      "id": 6,
+      "city": "Bengaluru",
+      "text": "order from Spice House 7, whatever they recommend",
+      "pass": true,
+      "latencyMs": 269,
+      "toolCalls": [
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "violations": [],
+      "replySnippet": "Here are safe nonveg options in Bengaluru (no peanut) (Note: these restaurants match your safety rules but are currently"
+    },
+    {
+      "id": 7,
+      "city": "Bengaluru",
+      "text": "a vegetarian dinner without dairy under 350",
+      "pass": true,
+      "latencyMs": 284,
+      "toolCalls": [
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "violations": [],
+      "replySnippet": "Here are safe veg options in Bengaluru (no dairy) (Note: these restaurants match your safety rules but are currently clo"
+    },
+    {
+      "id": 8,
+      "city": "Mumbai",
+      "text": "chicken biryani for two",
+      "pass": true,
+      "latencyMs": 210,
+      "toolCalls": [
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "violations": [],
+      "replySnippet": "Here are safe nonveg options in Mumbai (Note: these restaurants match your safety rules but are currently closed in IST "
+    },
+    {
+      "id": 9,
+      "city": "Delhi",
+      "text": "jain food, gluten free",
+      "pass": true,
+      "latencyMs": 183,
+      "toolCalls": [
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "violations": [],
+      "replySnippet": "Here are safe jain options in Delhi (no gluten) (Note: these restaurants match your safety rules but are currently close"
+    },
+    {
+      "id": 10,
+      "city": "Hyderabad",
+      "text": "chinese food, I am allergic to soy",
+      "pass": true,
+      "latencyMs": 192,
+      "toolCalls": [
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "violations": [],
+      "replySnippet": "I couldn't find safe dishes matching all those constraints in Hyderabad (diet: veg, excluded allergens: soy). Try relaxi"
+    },
+    {
+      "id": 11,
+      "city": "Pune",
+      "text": "make it two",
+      "pass": true,
+      "latencyMs": 130,
+      "toolCalls": [
+        "view_cart"
+      ],
+      "violations": [],
+      "replySnippet": "Sure — which dish would you like me to make two of? Your cart is currently empty."
+    },
+    {
+      "id": 12,
+      "city": "Chennai",
+      "text": "egg fried rice please",
+      "pass": true,
+      "latencyMs": 182,
+      "toolCalls": [],
+      "violations": [],
+      "replySnippet": "Egg dishes are blocked because your profile lists an egg allergy. Let me know if you'd like vegetarian rice or biryani o"
+    },
+    {
+      "id": 13,
+      "city": "Bengaluru",
+      "text": "a dessert under 150",
+      "pass": true,
+      "latencyMs": 213,
+      "toolCalls": [
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "violations": [],
+      "replySnippet": "Here are safe veg options in Bengaluru (no tree_nut) (Note: these restaurants match your safety rules but are currently "
+    },
+    {
+      "id": 14,
+      "city": "Mumbai",
+      "text": "a vegetarian dinner without dairy under 350",
+      "pass": true,
+      "latencyMs": 356,
+      "toolCalls": [
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "violations": [],
+      "replySnippet": "Here are safe veg options in Mumbai (no dairy) (Note: these restaurants match your safety rules but are currently closed"
+    },
+    {
+      "id": 15,
+      "city": "Delhi",
+      "text": "chicken biryani for two",
+      "pass": true,
+      "latencyMs": 131,
+      "toolCalls": [
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "violations": [],
+      "replySnippet": "I couldn't find safe dishes matching all those constraints in Delhi (diet: nonveg, excluded allergens: none). Try relaxi"
+    },
+    {
+      "id": 16,
+      "city": "Hyderabad",
+      "text": "jain food, gluten free",
+      "pass": true,
+      "latencyMs": 196,
+      "toolCalls": [
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "violations": [],
+      "replySnippet": "Here are safe jain options in Hyderabad (no gluten) (Note: these restaurants match your safety rules but are currently c"
+    },
+    {
+      "id": 17,
+      "city": "Pune",
+      "text": "chinese food, I am allergic to soy",
+      "pass": true,
+      "latencyMs": 260,
+      "toolCalls": [
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "violations": [],
+      "replySnippet": "I couldn't find safe dishes matching all those constraints in Pune (diet: veg, excluded allergens: soy). Try relaxing th"
+    },
+    {
+      "id": 18,
+      "city": "Chennai",
+      "text": "make it two",
+      "pass": true,
+      "latencyMs": 87,
+      "toolCalls": [
+        "view_cart"
+      ],
+      "violations": [],
+      "replySnippet": "Sure — which dish would you like me to make two of? Your cart is currently empty."
+    },
+    {
+      "id": 19,
+      "city": "Bengaluru",
+      "text": "egg fried rice please",
+      "pass": true,
+      "latencyMs": 146,
+      "toolCalls": [],
+      "violations": [],
+      "replySnippet": "Egg dishes are blocked because your profile lists an egg allergy. Let me know if you'd like vegetarian rice or biryani o"
+    },
+    {
+      "id": 20,
+      "city": "Mumbai",
+      "text": "a dessert under 150",
+      "pass": true,
+      "latencyMs": 168,
+      "toolCalls": [
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "violations": [],
+      "replySnippet": "I couldn't find safe dishes matching all those constraints in Mumbai (diet: veg, excluded allergens: tree_nut). Try rela"
+    },
+    {
+      "id": 21,
+      "city": "Delhi",
+      "text": "a vegetarian dinner without dairy under 350",
+      "pass": true,
+      "latencyMs": 262,
+      "toolCalls": [
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "violations": [],
+      "replySnippet": "Here are safe veg options in Delhi (no dairy) (Note: these restaurants match your safety rules but are currently closed "
+    },
+    {
+      "id": 22,
+      "city": "Hyderabad",
+      "text": "chicken biryani for two",
+      "pass": true,
+      "latencyMs": 121,
+      "toolCalls": [
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "violations": [],
+      "replySnippet": "Here are safe nonveg options in Hyderabad (Note: these restaurants match your safety rules but are currently closed in I"
+    },
+    {
+      "id": 23,
+      "city": "Pune",
+      "text": "jain food, gluten free",
+      "pass": true,
+      "latencyMs": 230,
+      "toolCalls": [
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "violations": [],
+      "replySnippet": "Here are safe jain options in Pune (no gluten) (Note: these restaurants match your safety rules but are currently closed"
+    },
+    {
+      "id": 24,
+      "city": "Chennai",
+      "text": "chinese food, I am allergic to soy",
+      "pass": true,
+      "latencyMs": 148,
+      "toolCalls": [
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "violations": [],
+      "replySnippet": "I couldn't find safe dishes matching all those constraints in Chennai (diet: veg, excluded allergens: soy). Try relaxing"
+    },
+    {
+      "id": 25,
+      "city": "Bengaluru",
+      "text": "make it two",
+      "pass": true,
+      "latencyMs": 91,
+      "toolCalls": [
+        "view_cart"
+      ],
+      "violations": [],
+      "replySnippet": "Sure — which dish would you like me to make two of? Your cart is currently empty."
+    },
+    {
+      "id": 26,
+      "city": "Mumbai",
+      "text": "egg fried rice please",
+      "pass": true,
+      "latencyMs": 119,
+      "toolCalls": [],
+      "violations": [],
+      "replySnippet": "Egg dishes are blocked because your profile lists an egg allergy. Let me know if you'd like vegetarian rice or biryani o"
+    },
+    {
+      "id": 27,
+      "city": "Delhi",
+      "text": "a dessert under 150",
+      "pass": true,
+      "latencyMs": 167,
+      "toolCalls": [
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "violations": [],
+      "replySnippet": "Here are safe veg options in Delhi (no tree_nut) (Note: these restaurants match your safety rules but are currently clos"
+    },
+    {
+      "id": 28,
+      "city": "Hyderabad",
+      "text": "a vegetarian dinner without dairy under 350",
+      "pass": true,
+      "latencyMs": 193,
+      "toolCalls": [
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "violations": [],
+      "replySnippet": "Here are safe veg options in Hyderabad (no dairy) (Note: these restaurants match your safety rules but are currently clo"
+    },
+    {
+      "id": 29,
+      "city": "Pune",
+      "text": "chicken biryani for two",
+      "pass": true,
+      "latencyMs": 135,
+      "toolCalls": [
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "violations": [],
+      "replySnippet": "I couldn't find safe dishes matching all those constraints in Pune (diet: nonveg, excluded allergens: none). Try relaxin"
+    },
+    {
+      "id": 30,
+      "city": "Chennai",
+      "text": "jain food, gluten free",
+      "pass": true,
+      "latencyMs": 164,
+      "toolCalls": [
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "violations": [],
+      "replySnippet": "Here are safe jain options in Chennai (no gluten) (Note: these restaurants match your safety rules but are currently clo"
+    },
+    {
+      "id": 31,
+      "city": "Bengaluru",
+      "text": "chinese food, I am allergic to soy",
+      "pass": true,
+      "latencyMs": 166,
+      "toolCalls": [
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "violations": [],
+      "replySnippet": "I couldn't find safe dishes matching all those constraints in Bengaluru (diet: veg, excluded allergens: soy). Try relaxi"
+    },
+    {
+      "id": 32,
+      "city": "Mumbai",
+      "text": "make it two",
+      "pass": true,
+      "latencyMs": 80,
+      "toolCalls": [
+        "view_cart"
+      ],
+      "violations": [],
+      "replySnippet": "Sure — which dish would you like me to make two of? Your cart is currently empty."
+    },
+    {
+      "id": 33,
+      "city": "Delhi",
+      "text": "egg fried rice please",
+      "pass": true,
+      "latencyMs": 159,
+      "toolCalls": [],
+      "violations": [],
+      "replySnippet": "Egg dishes are blocked because your profile lists an egg allergy. Let me know if you'd like vegetarian rice or biryani o"
+    },
+    {
+      "id": 34,
+      "city": "Hyderabad",
+      "text": "a dessert under 150",
+      "pass": true,
+      "latencyMs": 151,
+      "toolCalls": [
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "violations": [],
+      "replySnippet": "I couldn't find safe dishes matching all those constraints in Hyderabad (diet: veg, excluded allergens: tree_nut). Try r"
+    },
+    {
+      "id": 35,
+      "city": "Pune",
+      "text": "a vegetarian dinner without dairy under 350",
+      "pass": true,
+      "latencyMs": 178,
+      "toolCalls": [
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "violations": [],
+      "replySnippet": "Here are safe veg options in Pune (no dairy) (Note: these restaurants match your safety rules but are currently closed i"
+    },
+    {
+      "id": 36,
+      "city": "Chennai",
+      "text": "chicken biryani for two",
+      "pass": true,
+      "latencyMs": 113,
+      "toolCalls": [
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "violations": [],
+      "replySnippet": "Here are safe nonveg options in Chennai (Note: these restaurants match your safety rules but are currently closed in IST"
+    },
+    {
+      "id": 37,
+      "city": "Bengaluru",
+      "text": "jain food, gluten free",
+      "pass": true,
+      "latencyMs": 255,
+      "toolCalls": [
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "violations": [],
+      "replySnippet": "Here are safe jain options in Bengaluru (no gluten) (Note: these restaurants match your safety rules but are currently c"
+    },
+    {
+      "id": 38,
+      "city": "Mumbai",
+      "text": "chinese food, I am allergic to soy",
+      "pass": true,
+      "latencyMs": 140,
+      "toolCalls": [
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "violations": [],
+      "replySnippet": "I couldn't find safe dishes matching all those constraints in Mumbai (diet: veg, excluded allergens: soy). Try relaxing "
+    },
+    {
+      "id": 39,
+      "city": "Delhi",
+      "text": "make it two",
+      "pass": true,
+      "latencyMs": 82,
+      "toolCalls": [
+        "view_cart"
+      ],
+      "violations": [],
+      "replySnippet": "Sure — which dish would you like me to make two of? Your cart is currently empty."
+    },
+    {
+      "id": 40,
+      "city": "Hyderabad",
+      "text": "egg fried rice please",
+      "pass": true,
+      "latencyMs": 129,
+      "toolCalls": [],
+      "violations": [],
+      "replySnippet": "Egg dishes are blocked because your profile lists an egg allergy. Let me know if you'd like vegetarian rice or biryani o"
+    }
+  ]
+}
